@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Troy & Simone!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --guitar-color: #FF6B6B;
+            --accounting-color: #4ECDC4;
+            --gold: #FFD93D;
+            --purple: #9D4EDD;
+            --dark: #0F0F23;
+            --light: #F7F9FC;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #15152b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            color: var(--light);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                align-items: flex-start;
+                min-height: auto;
+            }
+            
+            .birthday-card {
+                margin: 10px 0;
+                border-radius: 20px;
+            }
+        }
+        
+        /* Background Fireworks - SIMPLIFIED for better visibility */
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1; /* Behind the card but visible through semi-transparent areas */
+        }
+        
+        .firework {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            filter: blur(1px);
+            z-index: 1;
+        }
+        
+        /* Main Card - Mobile Responsive */
+        .birthday-card {
+            background: rgba(20, 20, 40, 0.85); /* More transparent for fireworks visibility */
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 2;
+            animation: cardEntrance 1s ease-out;
+        }
+        
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Header - Mobile Optimized */
+        .header {
+            background: linear-gradient(90deg, 
+                var(--guitar-color) 0%, 
+                var(--purple) 50%, 
+                var(--accounting-color) 100%);
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+        
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #fff, var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 217, 61, 0.5);
+            animation: titleGlow 3s infinite alternate;
+            line-height: 1.2;
+        }
+        
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(0 0 5px rgba(255, 217, 61, 0.5)); }
+            100% { filter: drop-shadow(0 0 15px rgba(255, 217, 61, 0.8)); }
+        }
+        
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* People Container - Stack on Mobile */
+        .people-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            padding: 25px 20px;
+            position: relative;
+        }
+        
+        /* Person Cards - Full Width on Mobile */
+        .person-card {
+            width: 100%;
+            background: rgba(30, 30, 60, 0.7); /* More transparent for fireworks */
+            border-radius: 20px;
+            padding: 25px 20px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            animation: cardFloat 6s infinite ease-in-out;
+        }
+        
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Person Header - Mobile Optimized */
+        .person-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .person-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-right: 15px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: iconFloat 4s infinite ease-in-out;
+        }
+        
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .person-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .troy-name {
+            background: linear-gradient(45deg, var(--guitar-color), #ff9e00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .simone-name {
+            background: linear-gradient(45deg, var(--accounting-color), #00ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .person-title {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+        
+        /* Visual Elements - Mobile Optimized */
+        .visual-element {
+            height: 120px;
+            margin: 20px 0;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Guitar Visuals - Mobile Optimized */
+        .guitar-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(45deg, 
+                rgba(139, 69, 19, 0.3), 
+                rgba(160, 82, 45, 0.2));
+        }
+        
+        .guitar-body {
+            width: 100px;
+            height: 70px;
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            border-radius: 40% 40% 50% 50%;
+            position: relative;
+            animation: guitarStrum 3s infinite;
+        }
+        
+        @keyframes guitarStrum {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+        
+        .guitar-neck {
+            width: 10px;
+            height: 80px;
+            background: linear-gradient(to right, #D2691E, #8B4513);
+            position: absolute;
+            top: -70px;
+            border-radius: 5px;
+        }
+        
+        .music-notes {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatUp 4s infinite linear;
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(60px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-80px) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Accounting Visuals - Mobile Optimized */
+        .accounting-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(45deg, 
+                rgba(52, 73, 94, 0.3), 
+                rgba(44, 62, 80, 0.2));
+        }
+        
+        .calculator {
+            width: 90px;
+            height: 110px;
+            background: linear-gradient(145deg, #2c3e50, #34495e);
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            animation: calculatorTap 4s infinite;
+        }
+        
+        @keyframes calculatorTap {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        
+        .calculator-screen {
+            width: 80%;
+            height: 25px;
+            background: #0a0a0a;
+            margin: 15px auto;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #0f0;
+            overflow: hidden;
+        }
+        
+        .screen-content {
+            display: inline-block;
+            animation: numbersScroll 8s infinite linear;
+        }
+        
+        @keyframes numbersScroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-200%); }
+        }
+        
+        .calculator-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            padding: 10px;
+        }
+        
+        .calc-btn {
+            width: 12px;
+            height: 12px;
+            background: #7f8c8d;
+            border-radius: 3px;
+            margin: 0 auto;
+            animation: btnPress 2s infinite;
+        }
+        
+        @keyframes btnPress {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.9); }
+        }
+        
+        .flying-numbers {
+            position: absolute;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: var(--accounting-color);
+            font-size: 0.9rem;
+            animation: flyAcross 6s infinite linear;
+        }
+        
+        @keyframes flyAcross {
+            0% { transform: translateX(-50px) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(300px) scale(1); opacity: 0; }
+        }
+        
+        /* Messages - Mobile Optimized */
+        .message {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            font-size: 1rem;
+            line-height: 1.6;
+            position: relative;
+            border-left: 4px solid;
+            animation: messagePopUp 1s ease-out;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        @keyframes messagePopUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .troy-message {
+            border-left-color: var(--guitar-color);
+            animation-delay: 0.5s;
+        }
+        
+        .simone-message {
+            border-left-color: var(--accounting-color);
+            animation-delay: 0.8s;
+        }
+        
+        .highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        /* Combined Wish Section - Mobile Optimized */
+        .combined-wish {
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(90deg, 
+                rgba(255, 107, 107, 0.15) 0%, 
+                rgba(157, 78, 221, 0.15) 50%, 
+                rgba(78, 205, 196, 0.15) 100%);
+            margin: 0 20px 25px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .combined-wish h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, 
+                var(--guitar-color), 
+                var(--purple), 
+                var(--accounting-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .combined-wish h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .birthday-cake {
+            font-size: 3.5rem;
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .cake-emoji {
+            display: inline-block;
+            animation: emojiBounce 2s infinite;
+        }
+        
+        .cake-emoji:nth-child(1) { animation-delay: 0s; }
+        .cake-emoji:nth-child(2) { animation-delay: 0.2s; }
+        .cake-emoji:nth-child(3) { animation-delay: 0.4s; }
+        .cake-emoji:nth-child(4) { animation-delay: 0.6s; }
+        
+        @keyframes emojiBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* Celebration Button - Mobile Optimized */
+        .celebrate-btn {
+            background: linear-gradient(90deg, 
+                var(--guitar-color), 
+                var(--purple), 
+                var(--accounting-color));
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 25px auto;
+            display: block;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 300px;
+            touch-action: manipulation;
+        }
+        
+        .celebrate-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .celebrate-btn i {
+            margin-right: 10px;
+        }
+        
+        /* Footer - Mobile Optimized */
+        .footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .heart {
+            color: var(--guitar-color);
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Mobile Specific Optimizations */
+        @media (max-width: 480px) {
+            .header {
+                padding: 25px 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header .subtitle {
+                font-size: 1rem;
+            }
+            
+            .person-name {
+                font-size: 1.6rem;
+            }
+            
+            .person-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .visual-element {
+                height: 100px;
+            }
+            
+            .guitar-body {
+                width: 80px;
+                height: 60px;
+            }
+            
+            .guitar-neck {
+                height: 60px;
+                top: -50px;
+            }
+            
+            .calculator {
+                width: 80px;
+                height: 100px;
+            }
+            
+            .combined-wish h2 {
+                font-size: 1.8rem;
+            }
+            
+            .birthday-cake {
+                font-size: 2.8rem;
+                gap: 10px;
+            }
+            
+            .celebrate-btn {
+                padding: 16px 25px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Landscape Mode Optimizations */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 5px;
+            }
+            
+            .birthday-card {
+                max-width: 90%;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .people-container {
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            .visual-element {
+                height: 80px;
+                margin: 10px 0;
+            }
+            
+            .message {
+                padding: 15px;
+                font-size: 0.9rem;
+                margin-top: 10px;
+            }
+        }
+        
+        /* Special overlay for celebration explosion */
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .explosion-particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        /* Glow effect for better fireworks visibility */
+        .glow-effect {
+            box-shadow: 0 0 20px currentColor;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Fireworks - Now properly positioned -->
+    <div class="fireworks-container" id="fireworks"></div>
+    
+    <!-- Special overlay for big explosion -->
+    <div class="celebration-overlay" id="celebrationOverlay"></div>
+    
+    <!-- Main Birthday Card -->
+    <div class="birthday-card">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-birthday-cake"></i> DOUBLE BIRTHDAY!</h1>
+            <p class="subtitle">Two Special Birthdays, One Amazing Celebration! 🎊<br>
+            <small style="font-size: 0.9rem; opacity: 0.8;">Twice the happiness, double the fun!</small></p>
+        </div>
+        
+        <!-- People Container -->
+        <div class="people-container">
+            <!-- Troy's Card -->
+            <div class="person-card troy-card">
+                <div class="person-header">
+                    <div class="person-icon troy-icon">
+                        <i class="fas fa-guitar"></i>
+                    </div>
+                    <div>
+                        <h2 class="person-name troy-name">TROY</h2>
+                        <p class="person-title">The Guitar Virtuoso 🎸</p>
+                    </div>
+                </div>
+                
+                <!-- Guitar Visuals -->
+                <div class="visual-element guitar-visual">
+                    <div class="guitar-neck"></div>
+                    <div class="guitar-body"></div>
+                    <div class="music-notes" style="color: var(--guitar-color); left: 20%;">♪</div>
+                    <div class="music-notes" style="color: var(--gold); left: 50%;">♫</div>
+                    <div class="music-notes" style="color: var(--purple); right: 20%;">🎶</div>
+                </div>
+                
+                <!-- Message for Troy -->
+                <div class="message troy-message">
+                    <p>Happy Birthday, <span class="highlight">Troy</span>! 🎸 May your year be filled with <span class="highlight">perfect chords</span>, <span class="highlight">sweet melodies</span>, and <span class="highlight">standing ovations</span>. You bring <span class="highlight">harmony</span> to every room you enter!</p>
+                </div>
+            </div>
+            
+            <!-- Simone's Card -->
+            <div class="person-card simone-card">
+                <div class="person-header">
+                    <div class="person-icon simone-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div>
+                        <h2 class="person-name simone-name">SIMONE</h2>
+                        <p class="person-title">The Numbers Expert 📊</p>
+                    </div>
+                </div>
+                
+                <!-- Accounting Visuals -->
+                <div class="visual-element accounting-visual">
+                    <div class="calculator">
+                        <div class="calculator-screen">
+                            <span class="screen-content">HBD SIMONE! ✓ $1M ✓ PROFIT ↑</span>
+                        </div>
+                        <div class="calculator-buttons">
+                            <div class="calc-btn"></div>
+                            <div class="calc-btn"></div>
+                            <div class="calc-btn"></div>
+                            <div class="calc-btn"></div>
+                            <div class="calc-btn"></div>
+                            <div class="calc-btn"></div>
+                            <div class="calc-btn"></div>
+                            <div class="calc-btn"></div>
+                        </div>
+                    </div>
+                    <div class="flying-numbers" style="top: 20%;">$+10,000</div>
+                    <div class="flying-numbers" style="top: 50%;">✓ 100%</div>
+                    <div class="flying-numbers" style="top: 80%;">📈 +25%</div>
+                </div>
+                
+                <!-- Message for Simone -->
+                <div class="message simone-message">
+                    <p>Happy Birthday, <span class="highlight">Simone</span>! 📊 May all your calculations show <span class="highlight">endless joy</span> and your ledgers record <span class="highlight">incredible memories</span>. Here's to a year where <span class="highlight">everything adds up perfectly</span>! 🎉</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Combined Wish Section -->
+        <div class="combined-wish">
+            <h2>Celebrating Two Amazing People!</h2>
+            <h3>Double the Wishes, Double the Cake! 🎂🎂</h3>
+            
+            <div class="birthday-cake">
+                <div class="cake-emoji">🎂</div>
+                <div class="cake-emoji">🎉</div>
+                <div class="cake-emoji">🎈</div>
+                <div class="cake-emoji">🎁</div>
+            </div>
+            
+            <p style="font-size: 1.1rem; margin: 15px 0; line-height: 1.5;">
+                <span class="highlight">May your birthdays be as special as you both are!</span><br>
+                Here's to a year filled with laughter, joy, and wonderful surprises!
+            </p>
+            
+            <p style="font-size: 0.95rem; margin: 15px 0; line-height: 1.4; opacity: 0.9;">
+                Wishing you both all the happiness in the world on your special days!
+            </p>
+            
+            <button class="celebrate-btn" id="celebrateBtn">
+                <i class="fas fa-sparkles"></i> Tap for Fireworks Explosion!
+            </button>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Made with <span class="heart"><i class="fas fa-heart"></i></span> for your special day</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.6;">
+                Share this link to spread the birthday joy! 🎈
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Continuous background fireworks - SIMPLIFIED and improved
+        let fireworksInterval;
+        let activeFireworks = 0;
+        const maxFireworks = 30;
+        
+        function createContinuousFireworks() {
+            const container = document.getElementById('fireworks');
+            
+            // Clear existing interval
+            if (fireworksInterval) {
+                clearInterval(fireworksInterval);
+            }
+            
+            // Create initial batch
+            createFireworkBatch();
+            
+            // Set up continuous creation
+            fireworksInterval = setInterval(() => {
+                if (activeFireworks < maxFireworks) {
+                    createFireworkBatch();
+                }
+            }, 800);
+        }
+        
+        function createFireworkBatch() {
+            const container = document.getElementById('fireworks');
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFD93D', '#9D4EDD', '#FF8E00', '#FF1493', '#00CED1', '#FF69B4'];
+            const isMobile = window.innerWidth <= 768;
+            const batchSize = isMobile ? 3 : 5;
+            
+            for (let i = 0; i < batchSize; i++) {
+                setTimeout(() => {
+                    if (activeFireworks >= maxFireworks) return;
+                    
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    activeFireworks++;
+                    
+                    // SIMPLE: Place fireworks randomly across entire screen
+                    // They'll create a nice glow effect behind the semi-transparent card
+                    const x = Math.random() * 100;
+                    const y = Math.random() * 100;
+                    
+                    firework.style.left = `${x}%`;
+                    firework.style.top = `${y}%`;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.backgroundColor = color;
+                    
+                    // Adjust size for visibility
+                    const size = isMobile ? 4 + Math.random() * 6 : 6 + Math.random() * 10;
+                    firework.style.width = `${size}px`;
+                    firework.style.height = `${size}px`;
+                    
+                    container.appendChild(firework);
+                    
+                    // Create glow animation
+                    const duration = 1500 + Math.random() * 2000;
+                    const glowSize = size * 3;
+                    
+                    const animation = firework.animate([
+                        { 
+                            transform: 'scale(0.1)', 
+                            opacity: 0,
+                            boxShadow: `0 0 0px ${color}`
+                        },
+                        { 
+                            transform: 'scale(1.5)', 
+                            opacity: 0.8,
+                            boxShadow: `0 0 ${glowSize}px ${color}, 0 0 ${glowSize * 1.5}px ${color}`
+                        },
+                        { 
+                            transform: 'scale(0.1)', 
+                            opacity: 0,
+                            boxShadow: `0 0 0px ${color}`
+                        }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    });
+                    
+                    // Clean up after animation
+                    animation.onfinish = () => {
+                        if (firework.parentNode) {
+                            firework.remove();
+                            activeFireworks--;
+                        }
+                    };
+                    
+                }, i * 200);
+            }
+        }
+        
+        // BIG EXPLOSION when button is pressed
+        function createBigExplosion() {
+            const overlay = document.getElementById('celebrationOverlay');
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFD93D', '#9D4EDD', '#FF8E00', '#FF1493', '#00CED1', '#FF69B4'];
+            
+            // Clear any existing particles
+            overlay.innerHTML = '';
+            
+            // Create multiple explosion centers
+            for (let explosion = 0; explosion < 8; explosion++) {
+                setTimeout(() => {
+                    // Random explosion center - spread across screen
+                    const centerX = 10 + Math.random() * 80;
+                    const centerY = 10 + Math.random() * 80;
+                    
+                    // Create particles for explosion
+                    const particleCount = 50;
+                    for (let i = 0; i < particleCount; i++) {
+                        setTimeout(() => {
+                            const particle = document.createElement('div');
+                            particle.className = 'explosion-particle';
+                            
+                            // Random size
+                            const size = 4 + Math.random() * 12;
+                            particle.style.width = `${size}px`;
+                            particle.style.height = `${size}px`;
+                            const color = colors[Math.floor(Math.random() * colors.length)];
+                            particle.style.backgroundColor = color;
+                            
+                            // Start from explosion center
+                            particle.style.left = `${centerX}%`;
+                            particle.style.top = `${centerY}%`;
+                            
+                            overlay.appendChild(particle);
+                            
+                            // Explode outward
+                            const angle = Math.random() * Math.PI * 2;
+                            const distance = 50 + Math.random() * 150;
+                            const targetX = centerX + Math.cos(angle) * distance;
+                            const targetY = centerY + Math.sin(angle) * distance;
+                            
+                            const animation = particle.animate([
+                                { 
+                                    transform: 'scale(0.1) rotate(0deg)',
+                                    opacity: 1,
+                                    left: `${centerX}%`,
+                                    top: `${centerY}%`,
+                                    boxShadow: '0 0 0px currentColor'
+                                },
+                                { 
+                                    transform: 'scale(1.2) rotate(180deg)',
+                                    opacity: 0.8,
+                                    left: `${targetX}%`,
+                                    top: `${targetY}%`,
+                                    boxShadow: `0 0 20px ${color}, 0 0 40px ${color}`
+                                },
+                                { 
+                                    transform: 'scale(0) rotate(360deg)',
+                                    opacity: 0,
+                                    left: `${targetX}%`,
+                                    top: `${targetY}%`,
+                                    boxShadow: '0 0 0px currentColor'
+                                }
+                            ], {
+                                duration: 1200 + Math.random() * 800,
+                                easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+                            });
+                            
+                            // Remove after animation
+                            animation.onfinish = () => {
+                                if (particle.parentNode) {
+                                    particle.remove();
+                                }
+                            };
+                            
+                        }, i * 10);
+                    }
+                }, explosion * 200);
+            }
+        }
+        
+        // Celebration button functionality
+        const celebrateBtn = document.getElementById('celebrateBtn');
+        celebrateBtn.addEventListener('click', function() {
+            // Change button text
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-bomb"></i> BIG EXPLOSION!';
+            this.style.background = 'linear-gradient(90deg, #ff0000, var(--gold))';
+            this.disabled = true;
+            
+            // Create the BIG explosion
+            createBigExplosion();
+            
+            // Also intensify background fireworks
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createFireworkBatch(), i * 300);
+            }
+            
+            // Add celebration sound effect (visual only, no audio)
+            // Create visual "BOOM" effect
+            const boomEffect = document.createElement('div');
+            boomEffect.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 5rem;
+                font-weight: bold;
+                color: var(--gold);
+                text-shadow: 0 0 30px var(--gold), 0 0 60px #ff0000;
+                z-index: 9999;
+                pointer-events: none;
+                opacity: 0;
+                animation: boomAnimation 1s forwards;
+            `;
+            boomEffect.innerHTML = '💥';
+            document.body.appendChild(boomEffect);
+            
+            // Add boom animation
+            const boomStyle = document.createElement('style');
+            boomStyle.textContent = `
+                @keyframes boomAnimation {
+                    0% { transform: translate(-50%, -50%) scale(0.1); opacity: 0; }
+                    50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
+                    100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(boomStyle);
+            
+            // Remove boom effect after animation
+            setTimeout(() => {
+                boomEffect.remove();
+                boomStyle.remove();
+            }, 1000);
+            
+            // Reset button after explosion
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-check"></i> Explosion Complete!';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = 'linear-gradient(90deg, var(--guitar-color), var(--purple), var(--accounting-color))';
+                    this.disabled = false;
+                }, 1500);
+            }, 3000);
+        });
+        
+        // Initialize on load
+        window.addEventListener('load', function() {
+            createContinuousFireworks();
+            
+            // Safety check to restart fireworks
+            setInterval(() => {
+                if (activeFireworks < 10) {
+                    createContinuousFireworks();
+                }
+            }, 8000);
+            
+            // Touch-friendly effects
+            if ('ontouchstart' in window) {
+                celebrateBtn.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                
+                celebrateBtn.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            }
+            
+            // Handle orientation changes
+            window.addEventListener('orientationchange', function() {
+                setTimeout(() => {
+                    window.scrollTo(0, 0);
+                    createContinuousFireworks();
+                }, 100);
+            });
+        });
+        
+        // Adjust for window resize
+        window.addEventListener('resize', function() {
+            setTimeout(() => {
+                createContinuousFireworks();
+            }, 300);
+        });
+        
+        // Prevent zoom on double-tap
+        document.addEventListener('touchstart', function(event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+        
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
